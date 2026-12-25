@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  program:
+    name: Program tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: programs/og-sol-stake
+      - name: Unit, end-to-end and vector tests
+        working-directory: programs/og-sol-stake
+        run: cargo test --locked
+
+  rules:
+    name: TypeScript rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - name: The vectors in the repository are the ones the rules write
+        run: |
+          bun scripts/og-stake-vectors/run.ts
+          git diff --exit-code src/test/fixtures
+      - name: The examples compile
+        run: bun build examples/read-pool.ts examples/check-coin.ts examples/stake.ts --target=bun --outdir=/tmp/examples

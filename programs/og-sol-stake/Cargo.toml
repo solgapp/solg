@@ -2,8 +2,8 @@
 name = "og-sol-stake"
 version = "0.1.0"
 edition = "2021"
-license = "Apache-2.0"
-description = "Staking and scheduled minting for OG SOL-style coins. Not deployed, not independently reviewed: must not hold real money as it is."
+license = "MIT"
+description = "Staking and scheduled minting for OG SOL-style coins. On Solana mainnet with no upgrade key. Not independently reviewed."
 
 [lib]
 crate-type = ["cdylib", "lib"]

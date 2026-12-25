@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds, deploys and checks the OG SOL stake program. Mainnet only with --mainnet (owner go-ahead, 25 Dec 2026 15:29 UTC):
+# Builds, deploys and checks the OG SOL stake program. Mainnet only with --mainnet:
 # there it deploys with --final (no upgrade key, cannot be replaced or fixed) and skips the throwaway-coin rehearsal.
 # Needs: the current Agave tools on PATH (solana, cargo-build-sbf), rustup, bun, and OG_STAKE_DEPLOY_SEED in the environment.
 # Usage: scripts/og-stake-deploy/deploy.sh <rpc url> [work folder outside the project, default /tmp/og-stake-deploy] [--mainnet]
-# Every step was rehearsed on a local validator on 25 Dec 2026 (see programs/og-sol-stake/README.md).
+# See docs/build.md.
 set -euo pipefail
 URL="${1:?rpc url, e.g. https://api.devnet.solana.com}"
 WORK="${2:-/tmp/og-stake-deploy}"

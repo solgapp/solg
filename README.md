@@ -1,10 +1,12 @@
 # SOLG
 
+[![tests](https://github.com/solgapp/solg/actions/workflows/tests.yml/badge.svg)](https://github.com/solgapp/solg/actions/workflows/tests.yml)
+
 Solana started with 500,000,000 SOL. New SOL has been minted every epoch since, on a schedule written before launch: 8% a year, 15% less each year, never below 1.5%, [paid to the people who stake](https://docs.anza.xyz/implemented-proposals/ed_overview/ed_validation_client_economics/ed_vce_state_validation_protocol_based_rewards).
 
 This is that launch, as a program any coin on Solana can use.
 
-Site: [solg.app](https://solg.app) · X: [@SOLGapp](https://x.com/SOLGapp)
+Site: [solg.app](https://solg.app) · X: [@SOLG_app](https://x.com/SOLG_app)
 
 ## What is here
 
@@ -18,6 +20,8 @@ Site: [solg.app](https://solg.app) · X: [@SOLGapp](https://x.com/SOLGapp)
 | `src/test/fixtures/` | Test vectors written by the TypeScript rules and replayed by the Rust program |
 | `scripts/og-stake-deploy/` | Deploy, read the program back, compare it byte for byte, rehearse |
 | `scripts/og-stake-vectors/` | Writes the vectors |
+| `examples/` | Read a pool, check a coin, build a stake or claim transaction |
+| `docs/` | [How it works](docs/how-it-works.md), [verify it yourself](docs/verify.md), [build it yourself](docs/build.md) |
 
 It is not a fork of the Solana chain and it has no chain of its own. Coins launched with it are ordinary Solana coins. It is not connected to Solana Labs, the Solana Foundation or Anatoly Yakovenko.
 
@@ -76,12 +80,31 @@ head -c 108848 onchain.so | sha256sum
 - `Authority` reads `none`: the program has no upgrade key and can never be replaced.
 - The hash is `b6d373a3cf4b3fc8c80419c67e89c966d6119004308f7185fcee4fc0491e7f92`, 108,848 bytes, built with Agave 4.4.2 and platform tools v1.57.
 
+More checks, including a launched coin's supply, minter and burned liquidity: [docs/verify.md](docs/verify.md). Building the program yourself: [docs/build.md](docs/build.md).
+
 Run the tests:
 
 ```sh
 cd programs/og-sol-stake
 cargo test
 ```
+
+The same tests run on every push and pull request.
+
+## Use it from code
+
+```sh
+bun install
+bun examples/read-pool.ts <coin address>
+bun examples/check-coin.ts <coin address>
+bun examples/stake.ts stake <coin address> <your wallet address> 1000
+```
+
+The examples read Solana and build unsigned transactions. They never ask for a private key. See [examples/](examples/README.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## What it does not do
 

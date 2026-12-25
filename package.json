@@ -3,5 +3,15 @@
   "private": true,
   "type": "module",
   "description": "Solana's launch shape, 500M coins and a falling inflation schedule paid to stakers, as a program any coin can use.",
-  "dependencies": { "@solana/spl-token": "^0.4.9", "@solana/web3.js": "^1.98.0" }
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "scripts": {
+    "vectors": "bun scripts/og-stake-vectors/run.ts",
+    "test": "cd programs/og-sol-stake && cargo test",
+    "read-pool": "bun examples/read-pool.ts",
+    "check-coin": "bun examples/check-coin.ts"
+  },
+  "license": "MIT"
 }

@@ -26,4 +26,4 @@ Use it knowing all three.
 
 ## Reporting a problem
 
-Message [@SOLGapp](https://x.com/SOLGapp) on X. Because the program cannot be changed, a report cannot lead to a patch of the deployed program. It can lead to a warning on the site and a corrected program at a new address.
+Open an issue using the problem template, or for anything that should not be public yet message [@SOLG_app](https://x.com/SOLG_app) on X. Because the program cannot be changed, a report cannot lead to a patch of the deployed program. It can lead to a warning on the site and a corrected program at a new address.

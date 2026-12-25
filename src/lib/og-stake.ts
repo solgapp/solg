@@ -151,9 +151,9 @@ export const OG_STAKE_BUILD = { sha256: "b6d373a3cf4b3fc8c80419c67e89c966d611900
 export const OG_STAKE_TEST_NETWORK = { name: "Solana devnet", programId: "C3gJo3ymUJu41ZuPZbeoeQ7nhHCf11NSRU1TtA3fNzwv", deployer: "Bgyr4ifVHZ3ZuTUbT4YYF3HoYkuHHgxLjjSKeKn7hnyp", deployed: false } as const;
 
 /**
- * Solana mainnet. `programId` is where the program will live and `deployer` pays for it in real SOL (the owner sends
- * it; the site funds nothing). `OG_STAKE_STATUS.programId` is set only after `deploy.sh --mainnet` has finished and
- * read the program back as the build above. The owner dropped the test-network step on 25 Dec 2026 15:29 UTC.
+ * Solana mainnet. `programId` is where the program lives and `deployer` is the address that paid for it.
+ * `OG_STAKE_STATUS.programId` is set only after `deploy.sh --mainnet` has finished and read the program back as
+ * the build above.
  */
 export const OG_STAKE_MAINNET = { programId: "GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc", deployer: "hjA6V4jGXjay6kSF9GPikusCdCkJvZwEKqsNsQXMJyh" } as const;
 
@@ -161,13 +161,13 @@ export const OG_STAKE_MAINNET = { programId: "GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7s
 export type OgStakeStatus = {
   /** The program's address on Solana mainnet, once deployed there. */
   readonly programId: string | null;
-  /** A published report by a reviewer outside this project, if one ever exists. Not required: the owner waived it on 25 Dec 2026 15:29 UTC. Never fill it in without a real report. */
+  /** A published report by a reviewer outside this project, if one ever exists. Never fill it in without a real report. */
   readonly review: { readonly reviewer: string; readonly reportUrl: string; readonly codeHash: string } | null;
   /** The program read back from mainnet matched the tested build (`OG_STAKE_BUILD`) byte for byte. */
   readonly buildVerified: boolean;
   /** Nobody can replace the deployed program (its upgrade key is given up or held by several independent signers). */
   readonly upgradeLocked: boolean;
-  /** The owner switched funded launches on (25 Dec 2026 15:29 UTC: "just turn it on ... go live everything"). */
+  /** Funded launches are switched on. */
   readonly ownerApproved: boolean;
 };
 
