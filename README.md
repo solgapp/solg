@@ -72,8 +72,9 @@ The rate is how fast the supply grows, not what one staker earns. A staker's sha
 The program is on Solana mainnet at [`GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc`](https://solscan.io/account/GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc).
 
 ```sh
-solana program show GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc
-solana program dump GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc onchain.so
+solana-keygen new --no-bip39-passphrase --silent -o throwaway.json   # the tool wants a key file to exist; it signs nothing
+solana program show -k throwaway.json GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc
+solana program dump -k throwaway.json GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc onchain.so
 head -c 108848 onchain.so | sha256sum
 ```
 

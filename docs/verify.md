@@ -1,6 +1,6 @@
 # Verify it yourself
 
-Nothing here needs a wallet, a private key or this repository's word for it. Every check reads Solana directly.
+Nothing here needs your wallet, your private key or this repository's word for it. Every check reads Solana directly.
 
 You need the [Solana tools](https://docs.anza.xyz/cli/install) (`solana`, `spl-token`). For the scripted checks you need [Bun](https://bun.sh).
 
@@ -10,8 +10,14 @@ solana config set --url https://api.mainnet-beta.solana.com
 
 ## 1. The program
 
+The Solana tool refuses to run `program` commands unless a key file exists, even for commands that sign nothing. Make an empty throwaway one. It never holds money and is never used to sign:
+
 ```sh
-solana program show GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc
+solana-keygen new --no-bip39-passphrase --silent -o throwaway.json
+```
+
+```sh
+solana program show -k throwaway.json GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc
 ```
 
 | Line | Must read | Why it matters |
@@ -22,7 +28,7 @@ solana program show GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc
 Then compare the program on chain with the published build:
 
 ```sh
-solana program dump GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc onchain.so
+solana program dump -k throwaway.json GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc onchain.so
 head -c 108848 onchain.so | sha256sum
 ```
 

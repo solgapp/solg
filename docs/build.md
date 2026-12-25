@@ -24,7 +24,8 @@ sha256sum target/deploy/og_sol_stake.so
 ## Compare with what is on chain
 
 ```sh
-solana program dump -u mainnet-beta GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc onchain.so
+solana-keygen new --no-bip39-passphrase --silent -o throwaway.json   # the tool wants a key file to exist; it signs nothing
+solana program dump -u mainnet-beta -k throwaway.json GnWUVUZL1jkb6NC19L6og33QnN3L4nZU7sq9vnpcdogc onchain.so
 head -c "$(stat -c %s target/deploy/og_sol_stake.so)" onchain.so | sha256sum
 ```
 

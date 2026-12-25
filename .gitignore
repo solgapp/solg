@@ -3,3 +3,4 @@ node_modules/
 *.so
 *-keypair.json
 .env
+throwaway.json

@@ -22,8 +22,9 @@ jobs:
           echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
       - name: Read the program from mainnet and hash it
         run: |
-          solana program show -u mainnet-beta "$PROGRAM"
-          solana program dump -u mainnet-beta "$PROGRAM" onchain.so
+          solana-keygen new --no-bip39-passphrase --silent -o "$RUNNER_TEMP/throwaway.json"
+          solana program show -u mainnet-beta -k "$RUNNER_TEMP/throwaway.json" "$PROGRAM"
+          solana program dump -u mainnet-beta -k "$RUNNER_TEMP/throwaway.json" "$PROGRAM" onchain.so
           echo "$SHA256  -" > expected
           head -c "$BYTES" onchain.so | sha256sum -c expected
 
