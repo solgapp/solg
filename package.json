@@ -1,0 +1,7 @@
+{
+  "name": "solg",
+  "private": true,
+  "type": "module",
+  "description": "Solana's launch shape, 500M coins and a falling inflation schedule paid to stakers, as a program any coin can use.",
+  "dependencies": { "@solana/spl-token": "^0.4.9", "@solana/web3.js": "^1.98.0" }
+}

@@ -1,0 +1,26 @@
+[package]
+name = "og-sol-stake"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Staking and scheduled minting for OG SOL-style coins. Not deployed, not independently reviewed: must not hold real money as it is."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program = "2.2"
+
+[dev-dependencies]
+serde_json = "1"
+solana-program-test = "2.2"
+solana-sdk = "2.2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
