@@ -8,6 +8,12 @@ This is that launch, as a program any coin on Solana can use.
 
 Site: [solg.app](https://solg.app) · X: [@SOLG_app](https://x.com/SOLG_app)
 
+## Official $SOLG coin
+
+Contract address: `53X3pVTCAg3CettXm9JFdKNpeQWJm7L2Y2D7Rezwso1g`
+
+The official main coin is separate from coins launched through SOLG. This repository describes the launchpad staking program; its staking and tax rules do not automatically apply to the main coin.
+
 ## What is here
 
 | Folder | What it is |
